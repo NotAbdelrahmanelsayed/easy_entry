@@ -24,6 +24,10 @@
 		);
 	};
 
+	const isPhone = () =>
+		(typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches) ||
+		window.innerWidth < 1024;
+
 	function findPOSContainer() {
 		return (
 			document.querySelector(".point-of-sale-app") ||
@@ -103,7 +107,9 @@
 
 	function resetIdle(input) {
 		clearTimeout(idleTimer);
+		if (isPhone()) return;
 		idleTimer = setTimeout(() => {
+			if (isPhone()) return; // Avoid opening the on-screen keyboard over POS controls.
 			if (userIsBusy(input)) {
 				// Check again later instead of grabbing focus mid-task
 				resetIdle(input);
