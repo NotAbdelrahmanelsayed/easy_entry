@@ -26,8 +26,9 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/easy_entry/css/easy_entry.css"
-app_include_js = ["/assets/easy_entry/js/pos_guard.js"]
-website_include_js = ["/assets/easy_entry/js/pos_guard.js"]
+# Raise the version whenever pos_guard.js changes; browsers cache assets for a year.
+app_include_js = ["/assets/easy_entry/js/pos_guard.js?v=2"]
+website_include_js = ["/assets/easy_entry/js/pos_guard.js?v=2"]
 
 # Easy Entry SPA — let vue-router own every sub-path under /easy.
 website_route_rules = [
